@@ -17,35 +17,77 @@
 
 The [jz-skills plugin](plugins/jz-skills/README.md) includes `open-pr`, `pr-review`, `orchestrate` and `setup-repo`. The separate [jz-correct plugin](plugins/jz-correct/README.md) adds `correct`.
 
-### Claude Code and Codex
+Choose the clients you use. If you previously copied skills into `~/.agents/skills`, move only the copies you recognize from this repository outside all skill directories first. Shared copies can shadow these installs or appear twice in Codex. Keep unrelated skills and resolve any name conflicts before installing.
 
-Run the three lines for each client you use.
+### Claude Code
+
+[Install both plugins](https://code.claude.com/docs/en/plugins/install) once.
 
 ```sh
-# Claude Code
-claude plugin marketplace add JonathanZheng/jz-skills
-claude plugin install jz-skills@jz-skills
-claude plugin install jz-correct@jz-skills
+claude plugin marketplace add JonathanZheng/jz-skills &&
+  claude plugin install jz-skills@jz-skills &&
+  claude plugin install jz-correct@jz-skills
+```
 
-# Codex
-codex plugin marketplace add JonathanZheng/jz-skills
-codex plugin add jz-skills@jz-skills
-codex plugin add jz-correct@jz-skills
+To update, refresh the marketplace and both plugins.
+
+```sh
+claude plugin marketplace update jz-skills &&
+  claude plugin update jz-skills@jz-skills &&
+  claude plugin update jz-correct@jz-skills
+```
+
+### Codex
+
+Install both plugins once.
+
+```sh
+codex plugin marketplace add JonathanZheng/jz-skills &&
+  codex plugin add jz-skills@jz-skills &&
+  codex plugin add jz-correct@jz-skills
+```
+
+To update, refresh the marketplace and add both plugins again from the refreshed checkout.
+
+```sh
+codex plugin marketplace upgrade jz-skills &&
+  codex plugin add jz-skills@jz-skills &&
+  codex plugin add jz-correct@jz-skills
 ```
 
 ### Gemini CLI and OpenCode
 
-[Gemini CLI](https://geminicli.com/docs/cli/skills/) and [OpenCode](https://opencode.ai/docs/skills/) both read `~/.agents/skills`. Run this once for either or both clients from a directory where you can create a fresh clone. Check for matching skill names first. The copy can overwrite existing files and other clients that read this directory will also see the skills.
+Use [GitHub CLI](https://cli.github.com/manual/gh_skill_install) with `gh skill` support to install the latest release directly into each client's own directory. No local clone is needed.
+
+If a name is taken, stop and inspect the existing skill. Decline any overwrite prompt and avoid `--force`. If a download fails, check for partial directories before retrying. Move aside only files created by that attempt.
+
+Install for [Gemini CLI](https://geminicli.com/docs/cli/skills/).
 
 ```sh
-git clone --depth 1 https://github.com/JonathanZheng/jz-skills.git
-mkdir -p ~/.agents/skills
-cp -R jz-skills/plugins/jz-skills/skills/* jz-skills/plugins/jz-correct/skills/* ~/.agents/skills/
+gh skill install JonathanZheng/jz-skills --all --dir "$HOME/.gemini/skills"
 ```
 
-Start a new session. To update, pull changes in the clone and repeat the copy command.
+Install for [OpenCode](https://opencode.ai/docs/skills/).
 
-These clients load the skill instructions directly. In `setup-repo`, the `CLAUDE.md` import and `.claude/settings.json` attribution settings are for Claude Code. The Codex attribution check applies only to Codex. In `orchestrate`, use the single-agent fallback if your client cannot dispatch workers.
+```sh
+gh skill install JonathanZheng/jz-skills --all --dir "${XDG_CONFIG_HOME:-$HOME/.config}/opencode/skills"
+```
+
+To [update](https://cli.github.com/manual/gh_skill_update), run only the command for the client you installed. Confirm only if every proposed update comes from `JonathanZheng/jz-skills`. Cancel if asked to supply a missing source.
+
+```sh
+# Gemini CLI
+gh skill update --dir "$HOME/.gemini/skills" correct open-pr orchestrate pr-review setup-repo
+```
+
+```sh
+# OpenCode
+gh skill update --dir "${XDG_CONFIG_HOME:-$HOME/.config}/opencode/skills" correct open-pr orchestrate pr-review setup-repo
+```
+
+Start a new session after installing or updating in any client.
+
+Gemini CLI and OpenCode load the skill instructions directly. In `setup-repo`, the `CLAUDE.md` import and `.claude/settings.json` attribution settings are for Claude Code. The Codex attribution check applies only to Codex. In `orchestrate`, use the single-agent fallback if your client cannot dispatch workers.
 
 ## Working on this repository
 
