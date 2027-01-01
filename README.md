@@ -16,6 +16,13 @@ codex plugin marketplace add JonathanZheng/jz-skills
 codex plugin add jz-skills@jz-skills
 ```
 
+For the separate [jz-correct plugin](plugins/jz-correct/README.md), add the marketplace above and run the command for your client.
+
+```text
+claude plugin install jz-correct@jz-skills
+codex plugin add jz-correct@jz-skills
+```
+
 ## Working on this repository
 
 Turn on the commit hook once in each clone. It rejects co-author and session trailers, and commit subjects that do not follow the naming rules in [AGENTS.md](AGENTS.md).
@@ -39,6 +46,7 @@ To credit a real human co-author, add their address to `.github/coauthor-allowli
 | :- | :- |
 | `.claude-plugin/marketplace.json` | The marketplace |
 | `plugins/jz-skills/` | The plugin, and the only folder meant for the directory |
+| `plugins/jz-correct/` | The marketplace-only plugin for preventing recurring mistakes |
 | `tests/`, `scripts/` | Checks |
 | `docs/PLAN.md` | Design and decisions |
 

@@ -14,6 +14,6 @@ Follow project rules. Keep the investigation to the reported failure.
    1. Remove the failure path. For example, route all updates through one owner and remove the competing writer.
    2. Exclude the invalid value with a type or report the offending construct and remedy with a lint check.
    3. Exercise the observable result in a regression test that allows the implementation to change.
-   4. For a judgement call with no reliable mechanical check, propose a written decision rule with a concrete example.
+   4. For a judgement call with no reliable mechanical check, explain separately why structure, types or lint, and tests cannot decide the remaining cases. Even if a check catches some examples, propose a written decision rule for the rest with a concrete example.
 5. Run the same check against the actual broken revision and the fix in isolation. For a structural change, replay the original trigger against both. Report the failing assertion or diagnostic and the passing result. An unrelated failure proves nothing. If proof is unavailable, say what remains unverified. For judgement calls, walk through the original decision and label enforcement manual.
 6. Update the rule table proposal in `AGENTS.md` with the rule and the exact check or manual review step. Show the diff including lesson drafts. Get approval before writing lessons or changing rules. Propose major redesigns as issue drafts. Never edit installed skills. Only file issues, commit or push on explicit request.
