@@ -37,12 +37,21 @@ jobs:
           else
             range="$HEAD^!"
           fi
+          # Run the scripts as they were before this change, in isolated mode, so that
+          # a change cannot edit or shadow the code that judges it. The copy from the
+          # change is used only where there was no earlier one.
+          checks="$RUNNER_TEMP/checks"
+          mkdir -p "$checks"
+          for name in attribution naming; do
+            git show "${BASE:-$BEFORE}:scripts/$name.py" > "$checks/$name.py" 2>/dev/null ||
+              cp "scripts/$name.py" "$checks/$name.py"
+          done
           status=0
-          python3 scripts/attribution.py range "$range" --allow "$allow" || status=1
-          python3 scripts/naming.py range "$range" || status=1
+          python3 -I "$checks/attribution.py" range "$range" --allow "$allow" || status=1
+          python3 -I "$checks/naming.py" range "$range" || status=1
           if [ -n "$BASE" ]; then
-            printf '%s' "$BODY" | python3 scripts/attribution.py text --allow "$allow" || status=1
-            python3 scripts/naming.py title "$TITLE" || status=1
-            python3 scripts/naming.py branch "$BRANCH" || status=1
+            printf '%s' "$BODY" | python3 -I "$checks/attribution.py" text --allow "$allow" || status=1
+            python3 -I "$checks/naming.py" title "$TITLE" || status=1
+            python3 -I "$checks/naming.py" branch "$BRANCH" || status=1
           fi
           exit "$status"

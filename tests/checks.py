@@ -14,15 +14,26 @@ ALLOWED_EMAIL_DOMAINS = ("@example.invalid", "@users.noreply.github.com")
 
 HOME_PATH = re.compile(r"(?:/Users/|/home/|[A-Z]:\\Users\\)[A-Za-z0-9._-]+")
 EMAIL = re.compile(r"[\w.+-]+@[\w-]+(?:\.[\w-]+)*\.[A-Za-z]{2,}\b")
+SECRET = re.compile(
+    r"\bgh[pousr]_[A-Za-z0-9]{36}|\bgithub_pat_\w{22,}|\bsk-(?:ant-|proj-)?[A-Za-z0-9_-]{20,}"
+    r"|\bAKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----"
+)
 DASHES = re.compile("[\u2013\u2014]")
 INSTALL_COMMAND = re.compile(
-    r"\b(?:npx|uvx|pipx|pip3? install|brew install|npm (?:i|install)|git clone|curl |wget )"
+    r"\b(?:npx |bunx |uvx |pipx |pip3? install\b|brew install\b|gem install\b|go install\b"
+    r"|cargo install\b|npm (?:i|ci|install|exec)\b|pnpm (?:dlx|add|i|install)\b|yarn (?:add|dlx)\b"
+    r"|gh repo clone\b|git clone\b|curl |wget )"
 )
 # Directory policy 2.E: a plugin must not steer agents away from other software.
+# A pattern cannot catch every wording, so the rule still needs a human look.
+_OURS = r"(?:\bjz-skills\b|\bthese skills\b)"
 PREFERENCE = re.compile(
-    r"(?i)\b(?:use|prefer|prioriti[sz]e|choose)\b[^.\n]*\bjz-skills\b[^.\n]*\b(?:first|instead|over|rather than)\b"
-    r"|(?i:\b(?:prefer|prioriti[sz]e)\b[^.\n]*\bjz-skills\b)"
+    rf"(?i)\b(?:use|prefer|prioriti[sz]e|choose)\b[^.\n]*{_OURS}[^.\n]*\b(?:first|instead|over|rather than)\b"
+    rf"|\b(?:prefer|prioriti[sz]e|always use)\b[^.\n]*{_OURS}"
+    rf"|\b(?:instead of|rather than)\b[^.\n]*\b(?:use|choose)\b[^.\n]*{_OURS}"
 )
+# Saying that a plugin does not steer is not steering.
+DENIAL = re.compile(r"(?i)\b(?:does not|do not|never|nothing [\w ]{0,30}?)\s*tells? agents to (?:prefer|use)\b")
 
 
 def repo_files(root):
@@ -107,6 +118,8 @@ def plugin_files(root):
         prose = re.sub(r"(?s)```.*?```", "", readme)
         if len(prose.split()) < 40:
             findings.append(f"plugins/{folder.name}: README needs 40 words outside code blocks")
+        if not re.search(r"(?m)^\s*/plugin install \S", readme):
+            findings.append(f"plugins/{folder.name}: README needs a /plugin install line")
     return findings
 
 
@@ -123,8 +136,12 @@ def skills(root):
             fields = dict(re.findall(r"(?m)^([A-Za-z-]+):[ \t]*(.*)$", match.group(1)))
             if fields.get("name", "").strip("\"'") != skill.name:
                 findings.append(f"{where}: name must equal the folder name")
-            description = fields.get("description", "").strip().strip("\"'")
-            if not description or description[0] in "|>[":
+            raw = fields.get("description", "").strip()
+            description = raw.strip("\"'")
+            # An indented line after the field, or a quote left open, continues it.
+            continued = re.search(r"(?m)^description:.*\n(?:[ \t]*\n)*[ \t]+\S", match.group(1))
+            unclosed = raw[:1] in ("\"", "'") and (len(raw) < 2 or raw[-1] != raw[0])
+            if continued or unclosed or not description or description[0] in "|>[":
                 findings.append(f"{where}: description must be one line of text")
             elif len(description) > 1024 or "<" in description or ">" in description:
                 findings.append(f"{where}: description over 1024 characters or has angle brackets")
@@ -143,7 +160,7 @@ def plugin_wording(root):
             where = path.relative_to(root).as_posix()
             if INSTALL_COMMAND.search(text):
                 findings.append(f"{where}: install or download command in a plugin")
-            if PREFERENCE.search(text):
+            if PREFERENCE.search(DENIAL.sub("", text)):
                 findings.append(f"{where}: tells agents to prefer jz-skills (directory policy 2.E)")
     return findings
 
@@ -155,6 +172,8 @@ def private_data(root):
         if text is None:
             continue
         where = path.relative_to(root).as_posix()
+        if SECRET.search(text):
+            findings.append(f"{where}: looks like a secret")
         if HOME_PATH.search(text):
             findings.append(f"{where}: home folder path")
         for email in EMAIL.findall(text):

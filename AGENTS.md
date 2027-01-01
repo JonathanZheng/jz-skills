@@ -38,10 +38,11 @@ Read `SOUL.md` (what this project is for) and `MEMORY.md` (lessons so far) befor
 
 | Rule | Enforced by |
 | :- | :- |
-| No co-author or session trailers, no agent as author | `.claude/settings.json`, `.githooks/commit-msg`, `.github/workflows/conventions.yml` |
+| No co-author or session trailers | `.claude/settings.json`, `.githooks/commit-msg`, `.github/workflows/conventions.yml` |
+| No agent as author or committer | `.github/workflows/conventions.yml` only |
 | Commit subject, pull request title and branch name | `scripts/naming.py`, run by the hook (subjects) and CI |
 | No em or en dashes | `tests/checks.py`, `scripts/naming.py` |
-| No home folder paths or email addresses | `tests/checks.py` |
+| No home folder paths, email addresses or secrets | `tests/checks.py` |
 | Plugin folder: file types, size, no symlinks, no context files | `tests/checks.py` |
 | Skill frontmatter matches the folder and stays short | `tests/checks.py`, `claude plugin validate` |
 | No install commands or preference lines in a plugin | `tests/checks.py` |

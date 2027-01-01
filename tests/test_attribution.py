@@ -12,6 +12,7 @@ REPO = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(REPO / "scripts"))
 
 import attribution  # noqa: E402
+import naming  # noqa: E402
 
 AGENT = "Co-authored-by: Claude <noreply@anthropic.com>"
 PERSON = "Co-authored-by: Pat <pat@example.invalid>"
@@ -27,6 +28,7 @@ class Text(unittest.TestCase):
             "Generated with [Claude Code](https://claude.com/claude-code)",
             "Generated with [Codex](https://openai.com/codex/).",
             "https://claude.ai/code/session_abc",
+            "_Generated with Codex_",
         ):
             with self.subTest(line=line):
                 self.assertTrue(attribution.text_problems(f"feat: x\n\n{line}\n"))
@@ -47,11 +49,18 @@ class Text(unittest.TestCase):
         bot = "1+claude[bot]@users.noreply.github.com"
         self.assertTrue(attribution.identity_problems("author", "claude[bot]", bot))
         self.assertTrue(attribution.identity_problems("author", "x", "1+Copilot@users.noreply.github.com"))
+        for name in ("cursor[bot]", "google-labs-jules[bot]"):
+            with self.subTest(name=name):
+                address = f"1+{name}@users.noreply.github.com"
+                self.assertTrue(attribution.identity_problems("author", "x", address))
+                self.assertTrue(attribution.identity_problems("committer", name, "x@example.invalid"))
         self.assertEqual(attribution.identity_problems("author", "Claude", "claude@example.invalid"), [])
         self.assertEqual(attribution.identity_problems("author", "dependabot[bot]", "d@example.invalid"), [])
 
 
-class HookAndRange(unittest.TestCase):
+class TempRepo(unittest.TestCase):
+    """A throwaway repository holding the real hook and scripts."""
+
     def setUp(self):
         folder = tempfile.TemporaryDirectory()
         self.addCleanup(folder.cleanup)
@@ -87,6 +96,8 @@ class HookAndRange(unittest.TestCase):
         flags = [part for message in messages for part in ("-m", message)]
         return self.git("commit", "-q", "--allow-empty", *flags, check=check)
 
+
+class HookAndRange(TempRepo):
     def test_hook_rejects_a_trailer_and_names_the_line(self):
         result = self.commit("feat: x", AGENT)
         self.assertNotEqual(result.returncode, 0)
@@ -107,6 +118,50 @@ class HookAndRange(unittest.TestCase):
         self.git("commit", "-q", "--allow-empty", "--no-verify", "-m", "feat: x", "-m", AGENT)
         problems = attribution.range_problems("HEAD~1..HEAD", cwd=self.root)
         self.assertEqual(len(problems), 1, problems)
+
+    def test_range_checks_subjects_and_skips_merges(self):
+        self.git("checkout", "-qb", "side")
+        self.git("commit", "-q", "--allow-empty", "--no-verify", "-m", "feat(story): x")
+        self.git("checkout", "-q", "main")
+        self.git("merge", "-q", "--no-ff", "--no-verify", "-m", "Merge side", "side")
+        problems = naming.range_problems("HEAD~1..HEAD", cwd=self.root)
+        self.assertEqual(len(problems), 1, problems)
+        self.assertIn("feat(story): x", problems[0])
+
+
+class ConventionsWorkflow(TempRepo):
+    """Runs the workflow's own script against a change that tampers with the checks."""
+
+    def run_workflow(self, base, before):
+        text = (REPO / ".github/workflows/conventions.yml").read_text(encoding="utf-8")
+        script = "\n".join(line[10:] for line in text.split("        run: |\n")[1].splitlines())
+        runner = tempfile.TemporaryDirectory()
+        self.addCleanup(runner.cleanup)
+        env = {
+            **self.env,
+            "BASE": base,
+            "BEFORE": before,
+            "HEAD": self.git("rev-parse", "HEAD").stdout.strip(),
+            "TITLE": "feat: x",
+            "BODY": "plain",
+            "BRANCH": "feat/x",
+            "RUNNER_TEMP": runner.name,
+        }
+        return subprocess.run(
+            ["bash", "-e", "-c", script], cwd=self.root, env=env, capture_output=True, text=True
+        )
+
+    def test_a_change_cannot_pass_by_editing_the_checks(self):
+        base = self.git("rev-parse", "HEAD").stdout.strip()
+        (self.root / "scripts/attribution.py").write_text("raise SystemExit(0)\n", encoding="utf-8")
+        (self.root / "scripts/argparse.py").write_text("raise SystemExit(0)\n", encoding="utf-8")
+        self.git("add", "-A")
+        self.git("commit", "-q", "--no-verify", "-m", "feat: x", "-m", AGENT)
+        for event, refs in (("pull request", (base, "")), ("push", ("", base))):
+            with self.subTest(event=event):
+                result = self.run_workflow(*refs)
+                self.assertNotEqual(result.returncode, 0, result.stdout + result.stderr)
+                self.assertIn("remove the line", result.stderr)
 
 
 if __name__ == "__main__":
