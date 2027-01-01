@@ -8,7 +8,7 @@
     {
       "name": "jz-skills",
       "source": "./plugins/jz-skills",
-      "description": "Skills for pull requests, agent orchestration and repository setup. Not released yet."
+      "description": "Skills for pull requests, agent orchestration and repository setup."
     },
     {
       "name": "jz-correct",
