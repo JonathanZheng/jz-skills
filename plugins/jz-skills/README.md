@@ -4,6 +4,18 @@ Skills for opening and reviewing pull requests, running work across agents and s
 
 **Status:** being built. Each skill is added by its own pull request.
 
+## Skills
+
+| Skill | Does |
+| :- | :- |
+| `pr-review` | Reviews a pull request or branch: runs it, checks it against the linked issue and the project's rules, and reports findings pinned to file and line with a short verdict |
+
+Try:
+
+- "Review PR 42."
+- "Review my branch against main before I merge it."
+- "The author pushed fixes. Review PR 42 again and post it."
+
 ## Install
 
 In Claude Code:
@@ -14,7 +26,7 @@ In Claude Code:
 
 ## What runs
 
-The plugin is plain text. It has no hooks, scripts, MCP servers or install steps, and it collects no data.
+The plugin is plain text. It has no hooks, scripts, MCP servers or install steps, and it collects no data. While reviewing, the agent may run the project's own tests and build, and asks first for code from a fork or an unfamiliar author. It posts a review only when you or your project's rules ask for it.
 
 ## Requirements
 
