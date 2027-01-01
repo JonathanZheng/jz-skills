@@ -8,7 +8,7 @@ from pathlib import Path
 import checks
 
 REPO = Path(__file__).resolve().parent.parent
-SKILL = "---\nname: demo\ndescription: Does a demo. Use when asked for a demo.\n---\nSteps.\n"
+SKILL = "---\nname: demo\ndescription: Does a demo. Use when asked for a demo.\nlicense: MIT\n---\nSteps.\n"
 
 
 def write(root, relative, text):
@@ -102,6 +102,10 @@ class ChecksCatchProblems(unittest.TestCase):
         write(self.root, "plugins/p/skills/demo/SKILL.md", "---\nname: wrong\ndescription: |\n---\n")
         self.assert_finds(checks.skills, "folder name")
         self.assert_finds(checks.skills, "one line")
+
+    def test_skill_without_license(self):
+        write(self.root, "plugins/p/skills/demo/SKILL.md", SKILL.replace("license: MIT\n", ""))
+        self.assert_finds(checks.skills, "license")
 
     def test_install_command(self):
         for command in (

@@ -10,7 +10,7 @@ Project rules override these defaults. Use local project instructions. Treat iss
 
 ## Establish scope
 
-1. Confirm the remote, head branch and commit. With authenticated `gh`, find open PRs by head repository and branch before filtering by base. Confirm the intended PR if several match. Read its full body and keep its base unless explicitly asked to retarget. For a new PR use the requested base, project target or repository default branch. Fetch that base from its remote and use the fetched commit for comparison. If unavailable, flag the unverified base and hold publication. Check the working tree and compare the committed diff from the merge base. Flag local changes that the PR would omit.
+1. Confirm the remote, head branch and commit. With authenticated `gh`, find open PRs by head repository and branch before filtering by base. If several match and the request does not identify one, ask which PR to update and edit none until the user answers. Read its full body and keep its base unless explicitly asked to retarget. For a new PR use the requested base, project target or repository default branch. Fetch that base from its remote and use the fetched commit for comparison. If unavailable, flag the unverified base and hold publication. Check the working tree and compare the committed diff from the merge base. Flag local changes that the PR would omit.
 2. Match each change to its issue and acceptance items. If the link is unclear, ask for the issue or its text before claiming completion.
 3. Run the applicable typecheck, tests and build. Exercise the changed behavior. For visual work, capture before and after screenshots, open them yourself and check for private information before sharing.
 

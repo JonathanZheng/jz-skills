@@ -7,7 +7,8 @@ Read `SOUL.md` (what this project is for) and `MEMORY.md` (lessons so far) befor
 ## Commands (use python3)
 
 - `python3 -m unittest discover -s tests` runs the static checks.
-- `sh tests/validate.sh` runs the validators and the install test. It needs `claude` and `codex`.
+- `sh tests/validate.sh` runs the validators and the install test. It needs `claude`, `codex` and a `gh` that has `gh skill`.
+- `python3 evals/run.py trigger` and `python3 evals/run.py behaviour` run the evals before a release. They call a model and cost money.
 - `git config core.hooksPath .githooks` turns on the commit hook, once per clone.
 
 ## Where things go
