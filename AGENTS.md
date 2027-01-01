@@ -4,6 +4,8 @@ Skills for getting work reviewed and merged, published as a plugin marketplace f
 
 Read `SOUL.md` (what this project is for) and `MEMORY.md` (lessons so far) before starting a task.
 
+For PR reviews and re-reviews in Claude Code and Codex, read [pr-review](plugins/jz-skills/skills/pr-review/SKILL.md) from the fetched base commit and follow its report format. Use the repository copy even if the skill is missing from the client or an installed copy differs.
+
 ## Commands (use python3)
 
 - `python3 -m unittest discover -s tests` runs the static checks.

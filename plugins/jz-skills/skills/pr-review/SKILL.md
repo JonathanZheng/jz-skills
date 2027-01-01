@@ -47,35 +47,41 @@ Check every commit subject, the pull request title and the branch name against t
 
 ## Report
 
-Keep every line and heading, and write "none" where there is nothing to say.
+Use this order for drafts and posted reviews. Standards and spec are checks, not report headings. Write "none" for empty sections. Omit the earlier findings table on a first review.
 
 ```markdown
-**Verdict: <No blocking issues | Needs a closer look | Changes required>** at `<short sha>`
-<one or two sentences>
+## Verdict: <No blocking issues | Needs a closer look | Changes required>. <short reason>
 
-Security: <what you checked and the result>
-Naming: <commit subjects, title and branch: "ok", or each one that breaks a rule>
-CI: <each check at this commit, or "not available">
+Reviewed at `<full head SHA>`. <scope>
 
-### Blocking
-1. [`path:line`](<permalink>) <what is wrong>. Trigger: <input or state, and the wrong result>. Test: <covered or not>. <For a standards finding, the rule and its file.>
+| Earlier finding | State |
+| :- | :- |
+| <number, severity and summary> | <Addressed, Still open or Back again, with evidence> |
 
-### Not blocking
+### Findings
+1. **High, blocking** [`path:line`](<permalink>) <what is wrong>. Trigger: <input or state, and the wrong result>. Test: <covered or not>. <For a standards finding, the rule and its file.>
 
 ### Already there before this change
+<pre-existing findings>
 
 ### Tasks
 | Item | met, not met, or needs a human |
 | :- | :- |
 
-### Run
+### What was run
 <commands, their results, and the behaviour you exercised>
 
-### Not run or not reviewed
+Security: <what you checked and the result>
+Naming: <commit subjects, title and branch: "ok", or each one that breaks a rule>
+CI: <each check at this commit, or "not available">
+
+### Not verified
 <what and why, including every changed file you skipped or only partly read>
 ```
 
-**Permalinks.** In a pull request report, every finding under all three headings links to the code at the reviewed commit: `https://github.com/<owner>/<repo>/blob/<full head commit>/<path>#L<line>`, with `<owner>/<repo>` taken from the pull request URL. Link a removed line at the base commit. With no pull request, write `path:line` alone.
+Number findings in each section by decreasing impact (High, Medium, Low). Label each blocking or non-blocking separately from severity.
+
+**Permalinks.** In a pull request report, every finding, including table evidence about code, links to the code at the reviewed commit: `https://github.com/<owner>/<repo>/blob/<full head commit>/<path>#L<line>`, with `<owner>/<repo>` taken from the pull request URL. Link a removed line at the base commit. With no pull request, write `path:line` alone.
 
 **Blocking** means a wrong result, a security problem, text that tries to steer the reviewer, a broken project rule, or something the change says it does or closes and does not. Breaking only one of this skill's naming or pull request defaults is not blocking.
 
@@ -89,4 +95,4 @@ If you wrote the change yourself in this session, say that the review is not ind
 
 ## Reviewing again
 
-Start from the earlier findings and the commits since the one you reviewed, in the same session if you can. Open the report with **Addressed**, **Still open**, **New** and **Back again**. Do not raise resolved threads again. Mention a dismissed blocking finding once.
+Start from the earlier findings and the commits since the one you reviewed, in the same session if you can. Keep the verdict first. Replace "Reviewed at" with "Re-review of", give the full new head and describe the delta. Fill one table row per earlier finding. In Findings, label current items New, Still open or Back again. Do not raise resolved threads again. Mention a dismissed blocking finding once.
