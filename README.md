@@ -1,13 +1,17 @@
-# jz-skills
+<div align="center">
+  <img src="plugins/jz-skills/.claude-plugin/icon.png" width="160" alt="jz-skills">
+  <br>
+  Skills for pull requests, agent coordination and repository setup in Claude Code and Codex.
+  <br><br>
+  <a href="https://github.com/JonathanZheng/jz-skills/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/JonathanZheng/jz-skills?style=for-the-badge" height="20"></a>
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/github/license/JonathanZheng/jz-skills?style=for-the-badge" height="20"></a>
+  <a href="https://github.com/JonathanZheng/jz-skills/actions/workflows/ci.yml?query=branch%3Amain"><img alt="CI on main" src="https://img.shields.io/github/actions/workflow/status/JonathanZheng/jz-skills/ci.yml?branch=main&amp;label=CI&amp;style=for-the-badge" height="20"></a>
+  <a href="https://codecov.io/gh/JonathanZheng/jz-skills/branch/main"><img alt="Code coverage" src="https://img.shields.io/codecov/c/github/JonathanZheng/jz-skills/main?style=for-the-badge" height="20"></a>
+  <a href="https://github.com/JonathanZheng/jz-skills/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/JonathanZheng/jz-skills/main?style=for-the-badge" height="20"></a>
+  <a href="plugins/jz-skills/README.md"><img alt="Documentation" src="https://img.shields.io/badge/docs-skills-blue?style=for-the-badge" height="20"></a>
+</div>
 
-Skills for opening and reviewing pull requests, running agents and setting up a repository, for Claude Code and Codex.
-
-<p align="center">
-  <a href="plugins/jz-skills/README.md"><img alt="Documentation" src="https://img.shields.io/badge/docs-skills-blue"></a>
-  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/github/license/JonathanZheng/jz-skills"></a>
-  <a href="https://github.com/JonathanZheng/jz-skills/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/JonathanZheng/jz-skills/main"></a>
-  <a href="https://github.com/JonathanZheng/jz-skills/actions/workflows/ci.yml"><img alt="Build and tests" src="https://github.com/JonathanZheng/jz-skills/actions/workflows/ci.yml/badge.svg?branch=main"></a>
-</p>
+---
 
 See the [skill guide](plugins/jz-skills/README.md) for examples, requirements and privacy details.
 

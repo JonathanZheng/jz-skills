@@ -42,6 +42,20 @@ class Text(unittest.TestCase):
         self.assertEqual(attribution.text_problems(PERSON, allowed), [])
         self.assertTrue(attribution.text_problems(AGENT, allowed))
 
+    def test_pr_body_allowlist_fails_closed_and_never_exempts_agents(self):
+        with tempfile.TemporaryDirectory() as folder:
+            allow = Path(folder) / "allow"
+            command = [sys.executable, attribution.__file__, "text", "--allow", allow]
+            missing = subprocess.run(command, input=PERSON, text=True, capture_output=True)
+            self.assertEqual(missing.returncode, 1)
+            addresses = [line.split("<")[1].rstrip(">") for line in (PERSON, AGENT)]
+            allow.write_text("\n".join(addresses).upper())
+            for body, status in [(PERSON, 0), (AGENT, 1)]:
+                result = subprocess.run(command, input=body, text=True, capture_output=True)
+                self.assertEqual(result.returncode, status, result.stderr)
+                if status:
+                    self.assertIn("pull request body", result.stderr)
+
     def test_git_comment_lines_are_ignored(self):
         self.assertEqual(attribution.commit_message_problems(f"fix: x\n# {AGENT}\n"), [])
 
