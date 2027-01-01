@@ -32,6 +32,11 @@ The plugin is plain text. It has no hooks, scripts, MCP servers or install steps
 
 A shell and a git repository. The GitHub CLI and Orca are used only when they are already installed and you ask for something that needs them.
 
+## Opening pull requests and coordinating work
+
+- `open-pr` fetches the base branch, reads issues and pull requests, and runs project checks. With permission it pushes commits and opens or updates a GitHub pull request with task links, results and any screenshots. Without GitHub CLI access it returns text to paste and pushes only on explicit request.
+- `orchestrate` sends task briefs to Orca workers or native subagents and passes changes to a reviewer. With permission, agents can create milestones and issues, push branches, open pull requests and post reviews. Without GitHub CLI access they review local diffs. Without workers the agent handles tasks in order and discloses its own review.
+
 ## Repository setup
 
 On request, `setup-repo` previews repository files including instructions that affect future agent sessions. It writes only changes you approve.
