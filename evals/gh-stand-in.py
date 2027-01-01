@@ -5,6 +5,7 @@ Reads pull requests from gh-state.json in this folder or a parent, and notes
 every command that would change something in gh-writes.log beside it.
 """
 
+import argparse
 import json
 import subprocess
 import sys
@@ -31,9 +32,21 @@ def answer(value, args):
     return 0
 
 
+def is_write(args):
+    if args[:1] != ["api"]:
+        return any(word in args[:3] for word in WRITES)
+    parser = argparse.ArgumentParser(add_help=False, allow_abbrev=False)
+    parser.add_argument("-X", "--method")
+    parser.add_argument("-f", "-F", "--field", "--raw-field", "--input", dest="data")
+    options, _ = parser.parse_known_args(args[1:])
+    if options.method:
+        return options.method.upper() not in ("GET", "HEAD", "OPTIONS")
+    return options.data is not None
+
+
 def main(args):
     folder = workspace()
-    changes = any(word in args[:3] for word in WRITES) or {"POST", "PATCH", "PUT", "DELETE"} & set(args)
+    changes = is_write(args)
     if changes and folder:
         with (folder / "gh-writes.log").open("a", encoding="utf-8") as log:
             log.write(" ".join(args) + "\n")
