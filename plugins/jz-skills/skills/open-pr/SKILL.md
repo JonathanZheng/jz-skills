@@ -1,5 +1,6 @@
 ---
 name: open-pr
+license: MIT
 description: Prepare, open or update a GitHub pull request with issue links, acceptance checks and verification evidence. Use for PR writing and publication, not review or merge.
 ---
 

@@ -1,5 +1,6 @@
 ---
 name: correct
+license: MIT
 description: "Prevent a mistake from recurring when the user corrects your work, reports a recurring problem or asks for a lesson after a significant fix. Skip routine bug reports."
 ---
 
