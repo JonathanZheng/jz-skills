@@ -2,7 +2,7 @@
 
 Skills for opening and reviewing pull requests, running agents and setting up a repository, for Claude Code and Codex.
 
-**Status:** being built. No skill has shipped yet. Progress is tracked in the [First public release](https://github.com/JonathanZheng/jz-skills/milestones) milestone, and the design is in [docs/PLAN.md](docs/PLAN.md).
+**Status:** being built. The `pr-review` skill is in, and the others follow. Progress is tracked in the [First public release](https://github.com/JonathanZheng/jz-skills/milestones) milestone, and the design is in [docs/PLAN.md](docs/PLAN.md).
 
 ## Install
 
