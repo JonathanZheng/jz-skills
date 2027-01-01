@@ -5,6 +5,7 @@ Post only when the request or the project's rules say so.
 ## Before posting
 
 - The head commit is still the one you reviewed: `gh pr view <n> --json headRefOid`. If it moved, review the new commits first.
+- Every finding in the body links to the code at that commit.
 - The text and any pasted output hold no local folder paths, user names, email addresses or secrets. A review on a public repository is public.
 
 ## Permalinks
@@ -21,7 +22,7 @@ Write a JSON file outside the repository:
 {
   "commit_id": "<full head sha>",
   "event": "COMMENT",
-  "body": "<the report>",
+  "body": "<the report, with a permalink on each finding>",
   "comments": [
     {"path": "src/cart.py", "line": 8, "side": "RIGHT", "body": "<finding, trigger and fix>"},
     {"path": "src/cart.py", "start_line": 12, "start_side": "RIGHT", "line": 15, "side": "RIGHT", "body": "<finding over several lines>"}
