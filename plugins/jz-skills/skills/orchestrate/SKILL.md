@@ -1,7 +1,7 @@
 ---
 name: orchestrate
 license: MIT
-description: Split tasks across separate agents and review each change. Use when coordinating multiple implementation tasks or when the user explicitly requests workers. Skip ordinary single tasks and dispatched workers reporting to a coordinator.
+description: Use before delegating when asked to split work across agents, run tasks in parallel or assign workers and review their changes. Also use for multiple implementation tasks. Skip ordinary single tasks and dispatched workers reporting to a coordinator.
 ---
 
 # Coordinate implementation and review
