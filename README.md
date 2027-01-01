@@ -1,7 +1,7 @@
 <div align="center">
   <img src="plugins/jz-skills/.claude-plugin/icon.png" width="160" alt="jz-skills">
   <br>
-  Skills for pull requests, agent coordination and repository setup in Claude Code and Codex.
+  Skills for pull requests, agent coordination and repository setup in Claude Code, Codex, Gemini CLI and OpenCode.
   <br><br>
   <a href="https://github.com/JonathanZheng/jz-skills/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/JonathanZheng/jz-skills?style=for-the-badge" height="20"></a>
   <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/github/license/JonathanZheng/jz-skills?style=for-the-badge" height="20"></a>
@@ -13,26 +13,39 @@
 
 ---
 
-See the [skill guide](plugins/jz-skills/README.md) for examples, requirements and privacy details.
+## Install all five skills
 
-## Install
+The [jz-skills plugin](plugins/jz-skills/README.md) includes `open-pr`, `pr-review`, `orchestrate` and `setup-repo`. The separate [jz-correct plugin](plugins/jz-correct/README.md) adds `correct`.
 
-```text
+### Claude Code and Codex
+
+Run the three lines for each client you use.
+
+```sh
+# Claude Code
 claude plugin marketplace add JonathanZheng/jz-skills
 claude plugin install jz-skills@jz-skills
-```
+claude plugin install jz-correct@jz-skills
 
-```text
+# Codex
 codex plugin marketplace add JonathanZheng/jz-skills
 codex plugin add jz-skills@jz-skills
-```
-
-For the separate [jz-correct plugin](plugins/jz-correct/README.md), add the marketplace above and run the command for your client.
-
-```text
-claude plugin install jz-correct@jz-skills
 codex plugin add jz-correct@jz-skills
 ```
+
+### Gemini CLI and OpenCode
+
+[Gemini CLI](https://geminicli.com/docs/cli/skills/) and [OpenCode](https://opencode.ai/docs/skills/) both read `~/.agents/skills`. Run this once for either or both clients from a directory where you can create a fresh clone. Check for matching skill names first. The copy can overwrite existing files and other clients that read this directory will also see the skills.
+
+```sh
+git clone --depth 1 https://github.com/JonathanZheng/jz-skills.git
+mkdir -p ~/.agents/skills
+cp -R jz-skills/plugins/jz-skills/skills/* jz-skills/plugins/jz-correct/skills/* ~/.agents/skills/
+```
+
+Start a new session. To update, pull changes in the clone and repeat the copy command.
+
+These clients load the skill instructions directly. In `setup-repo`, the `CLAUDE.md` import and `.claude/settings.json` attribution settings are for Claude Code. The Codex attribution check applies only to Codex. In `orchestrate`, use the single-agent fallback if your client cannot dispatch workers.
 
 ## Working on this repository
 
