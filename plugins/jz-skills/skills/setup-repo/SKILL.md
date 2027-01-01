@@ -1,5 +1,6 @@
 ---
 name: setup-repo
+license: MIT
 description: "Bootstrap a repository or add working conventions to an existing project. Use on request for agent instructions, contribution templates and optional issue planning. Preview every file before writing."
 ---
 

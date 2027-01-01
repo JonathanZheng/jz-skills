@@ -32,6 +32,13 @@ def valid_repo(root):
 
 
 class ThisRepository(unittest.TestCase):
+    def test_publishable_skills(self):
+        skills = list(REPO.glob("plugins/*/skills/*/SKILL.md"))
+        self.assertCountEqual([p.parent.name for p in skills],
+                              ["correct", "open-pr", "orchestrate", "pr-review", "setup-repo"])
+        for path in skills:
+            self.assertIn("license: MIT", path.read_text().split("---", 2)[1].splitlines(), path)
+
     def test_passes_every_check(self):
         for check in checks.ALL:
             with self.subTest(check=check.__name__):

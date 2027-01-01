@@ -1,5 +1,6 @@
 ---
 name: orchestrate
+license: MIT
 description: Coordinate multiple implementation tasks across workers and a reviewer, or manage workers explicitly requested by the user. Skip ordinary single tasks and dispatched workers reporting to a coordinator.
 ---
 

@@ -2,7 +2,14 @@
 
 Skills for opening and reviewing pull requests, running agents and setting up a repository, for Claude Code and Codex.
 
-**Status:** being built. The `pr-review` skill is in, and the others follow. Progress is tracked in the [First public release](https://github.com/JonathanZheng/jz-skills/milestones) milestone, and the design is in [docs/PLAN.md](docs/PLAN.md).
+<p align="center">
+  <a href="plugins/jz-skills/README.md"><img alt="Documentation" src="https://img.shields.io/badge/docs-skills-blue"></a>
+  <a href="LICENSE"><img alt="MIT licence" src="https://img.shields.io/github/license/JonathanZheng/jz-skills"></a>
+  <a href="https://github.com/JonathanZheng/jz-skills/commits/main"><img alt="Last commit" src="https://img.shields.io/github/last-commit/JonathanZheng/jz-skills/main"></a>
+  <a href="https://github.com/JonathanZheng/jz-skills/actions/workflows/ci.yml"><img alt="Build and tests" src="https://github.com/JonathanZheng/jz-skills/actions/workflows/ci.yml/badge.svg?branch=main"></a>
+</p>
+
+See the [skill guide](plugins/jz-skills/README.md) for examples, requirements and privacy details.
 
 ## Install
 

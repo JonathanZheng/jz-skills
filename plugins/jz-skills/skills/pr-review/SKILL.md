@@ -1,5 +1,6 @@
 ---
 name: pr-review
+license: MIT
 description: "Review a pull request or branch diff: run the code, check it against the linked issue and the project's rules, and report findings pinned to file and line with a short verdict. Use when asked to review a PR, re-review after changes, or review a branch before merge. Not for acting on review comments you received."
 ---
 

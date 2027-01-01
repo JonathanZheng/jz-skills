@@ -4,17 +4,12 @@ Skills for opening and reviewing pull requests, running work across agents and s
 
 **Status:** Under development at `0.0.1`. Version `0.1.0` is reserved for the first public release.
 
-## Skills
+## Example prompts
 
-| Skill | Does |
-| :- | :- |
-| `pr-review` | Reviews a pull request or branch: runs it, checks it against the linked issue and the project's rules, and reports findings pinned to file and line with a short verdict |
-
-Try:
-
-- "Review PR 42."
-- "Review my branch against main before I merge it."
-- "The author pushed fixes. Review PR 42 again and post it."
+- “Use open-pr to prepare a pull request for issue 42. Show me the body before posting.”
+- “Use pr-review to run checks on PR 43 and report findings by file and line.”
+- “Use orchestrate to split issues 44 and 45 between workers and arrange a separate review.”
+- “Use setup-repo to preview contribution guidelines for this repository.”
 
 ## Install
 
@@ -26,11 +21,15 @@ In Claude Code:
 
 ## What runs
 
-The plugin is plain text. It has no hooks, scripts, MCP servers or install steps, and it collects no data. While reviewing, the agent may run the project's own tests and build, and asks first for code from a fork or an unfamiliar author. It posts a review only when you or your project's rules ask for it.
+The plugin is plain text. It has no hooks, scripts, MCP servers or install steps, and it collects no data. During review, the agent may run the project's own tests and build, and asks first for code from a fork or an unfamiliar author. It posts a review only when you or your project's rules ask for it.
 
 ## Requirements
 
 A shell and a git repository. The GitHub CLI and Orca are used only when they are already installed and you ask for something that needs them.
+
+## Reviewing pull requests
+
+`pr-review` checks the diff and reports findings by file and line.
 
 ## Opening pull requests and coordinating work
 
@@ -40,6 +39,10 @@ A shell and a git repository. The GitHub CLI and Orca are used only when they ar
 ## Repository setup
 
 On request, `setup-repo` previews repository files including instructions that affect future agent sessions. It writes only changes you approve.
+
+## Privacy
+
+The plugin has no telemetry or storage service. Your agent can read repository files and command output and share context with its model provider and delegated workers. GitHub receives content you authorize the agent to publish, including screenshots. Review public posts for secrets and personal information. Project tests may contact external services under your local settings.
 
 ## Support
 
