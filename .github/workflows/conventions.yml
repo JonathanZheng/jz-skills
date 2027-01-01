@@ -1,0 +1,57 @@
+name: Conventions
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, edited]
+  # Reports what a merge button wrote. It cannot prevent it.
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  attribution-and-naming:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Check commits, pull request text and branch name
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha || github.sha }}
+          BEFORE: ${{ github.event.before }}
+          TITLE: ${{ github.event.pull_request.title }}
+          BODY: ${{ github.event.pull_request.body }}
+          BRANCH: ${{ github.head_ref }}
+        run: |
+          allow="$RUNNER_TEMP/coauthor-allowlist"
+          git show "${BASE:-$HEAD}:.github/coauthor-allowlist" > "$allow" 2>/dev/null || : > "$allow"
+          if [ -n "$BASE" ]; then
+            range="$BASE..$HEAD"
+          elif git cat-file -e "$BEFORE^{commit}" 2>/dev/null; then
+            range="$BEFORE..$HEAD"
+          else
+            range="$HEAD^!"
+          fi
+          # Run the scripts as they were before this change, in isolated mode, so that
+          # a change cannot edit or shadow the code that judges it. The copy from the
+          # change is used only where there was no earlier one.
+          checks="$RUNNER_TEMP/checks"
+          mkdir -p "$checks"
+          for name in attribution naming; do
+            git show "${BASE:-$BEFORE}:scripts/$name.py" > "$checks/$name.py" 2>/dev/null ||
+              cp "scripts/$name.py" "$checks/$name.py"
+          done
+          status=0
+          python3 -I "$checks/attribution.py" range "$range" --allow "$allow" || status=1
+          python3 -I "$checks/naming.py" range "$range" || status=1
+          if [ -n "$BASE" ]; then
+            printf '%s' "$BODY" | python3 -I "$checks/attribution.py" text --allow "$allow" || status=1
+            python3 -I "$checks/naming.py" title "$TITLE" || status=1
+            python3 -I "$checks/naming.py" branch "$BRANCH" || status=1
+          fi
+          exit "$status"

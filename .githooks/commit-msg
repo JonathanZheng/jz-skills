@@ -1,0 +1,8 @@
+#!/bin/sh
+# Rejects co-author and session trailers, and subjects that break the naming rules.
+# Turn on once per clone: git config core.hooksPath .githooks
+root=$(git rev-parse --show-toplevel)
+status=0
+python3 "$root/scripts/attribution.py" message "$1" --allow "$root/.github/coauthor-allowlist" || status=1
+python3 "$root/scripts/naming.py" message "$1" || status=1
+exit $status

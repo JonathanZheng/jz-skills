@@ -1,0 +1,13 @@
+{
+  "name": "jz-skills",
+  "displayName": "jz-skills",
+  "version": "0.1.0",
+  "description": "Skills for pull requests, agent orchestration and repository setup. Not released yet.",
+  "author": {
+    "name": "Jonathan Zheng"
+  },
+  "homepage": "https://github.com/JonathanZheng/jz-skills",
+  "repository": "https://github.com/JonathanZheng/jz-skills",
+  "license": "MIT",
+  "keywords": ["pull-request", "code-review", "orchestration", "repository-setup"]
+}
