@@ -1,0 +1,9 @@
+{
+  "name": "jz-correct",
+  "version": "0.1.0",
+  "description": "Prevent repeated coding mistakes with proven checks and repository lessons.",
+  "author": {
+    "name": "Jonathan Zheng"
+  },
+  "license": "MIT"
+}

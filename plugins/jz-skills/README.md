@@ -2,7 +2,7 @@
 
 Skills for opening and reviewing pull requests, running work across agents and setting up a repository.
 
-**Status:** this plugin does not contain any skill yet. Each one is added by its own pull request.
+On request, `setup-repo` previews repository files including instructions that affect future agent sessions. It writes only changes you approve.
 
 ## Install
 
