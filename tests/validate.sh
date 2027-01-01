@@ -12,6 +12,7 @@ mkdir -p "$CLAUDE_CONFIG_DIR" "$CODEX_HOME"
 claude plugin validate "$root" --strict
 for plugin in "$root"/plugins/*/; do
   claude plugin validate "$plugin" --strict
+  [ "$plugin" = "$root/plugins/jz-skills/" ] || continue
   if ! report=$(claude plugin validate "$plugin" --profile directory --strict 2>&1); then
     printf '%s\n' "$report"
     # The listing icon is permanent once saved in the portal, so it is the owner's

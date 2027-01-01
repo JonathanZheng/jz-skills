@@ -9,6 +9,11 @@
       "name": "jz-skills",
       "source": "./plugins/jz-skills",
       "description": "Skills for pull requests, agent orchestration and repository setup. Not released yet."
+    },
+    {
+      "name": "jz-correct",
+      "source": "./plugins/jz-correct",
+      "description": "Prevent repeated coding mistakes with proven checks and repository lessons."
     }
   ]
 }
