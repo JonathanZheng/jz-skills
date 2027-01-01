@@ -1,8 +1,8 @@
 {
   "name": "jz-skills",
   "displayName": "jz-skills",
-  "version": "0.0.2",
-  "description": "Skills for pull requests, agent orchestration and repository setup. Not released yet.",
+  "version": "0.1.0",
+  "description": "Skills for pull requests, agent orchestration and repository setup.",
   "author": {
     "name": "Jonathan Zheng"
   },

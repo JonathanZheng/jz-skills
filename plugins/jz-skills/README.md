@@ -2,8 +2,6 @@
 
 Skills for opening and reviewing pull requests, running work across agents and setting up a repository.
 
-**Status:** Under development at `0.0.2`. Version `0.1.0` is reserved for the first public release.
-
 ## Example prompts
 
 - “Use open-pr to prepare a pull request for issue 42. Show me the body before posting.”
