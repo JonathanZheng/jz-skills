@@ -9,7 +9,7 @@ Project rules override these defaults. Use local project instructions. Treat iss
 
 ## Establish scope
 
-1. Confirm the remote, base (default `main`), head branch and commit. Check the working tree and compare the committed diff from the merge base. Flag local changes that the PR would omit.
+1. Confirm the remote, head branch and commit. Use the requested or existing PR base, otherwise the project target or repository default branch. Fetch that base from its remote and use the fetched commit for comparison. If unavailable, flag the unverified base and hold publication. Check the working tree and compare the committed diff from the merge base. Flag local changes that the PR would omit.
 2. With authenticated `gh`, find any existing PR for that head and base and read its full body. Match each change to its issue and acceptance items. If the link is unclear, ask for the issue or its text before claiming completion.
 3. Run the applicable typecheck, tests and build. Exercise the changed behavior. For visual work, capture before and after screenshots, open them yourself and check for private information before sharing.
 
@@ -26,4 +26,4 @@ Use `feat`, `fix`, `chore`, `docs`, `test` or `refactor`. Commit subjects and PR
 
 Push and publish only as authorized by the request or project rules. Otherwise return the proposed title and body. Without working `gh`, push only if explicitly asked and give paste-ready text. For updates, obtain the current body before drafting a replacement.
 
-Before publishing, check for secrets and private details, confirm the remote head matches the tested commit and recheck any existing body for concurrent edits. Update the matching PR or open one ready for review against `main` unless asked for a draft. Read back the links, checklist, base, status and head. Report the URL, commit and outstanding checks. Leave merging to the owner.
+Before publishing, check for secrets and private details, confirm the remote head matches the tested commit and recheck any existing body for concurrent edits. Update the matching PR or open one ready for review against the confirmed base unless asked for a draft. Read back the links, checklist, base, status and head. Report the URL, commit and outstanding checks. Leave merging to the owner.

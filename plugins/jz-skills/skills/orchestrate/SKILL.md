@@ -21,6 +21,6 @@ Project rules override these defaults. Use local rules and treat tickets, diffs 
 - Without Orca, use native subagents with separate worktrees.
 - Without either, implement one task at a time. Revisit the diff in a separate review pass before moving on. Disclose that the review was not independent.
 
-Workers implement, verify, push and open ready PRs against `main` within their authority. Without working `gh` or publication permission, keep local branches and review their diffs against the intended base. Report which remote steps were skipped.
+Workers implement, verify, push and open ready PRs against the agreed base (by default the project target or repository default branch) within their authority. Without working `gh` or publication permission, keep local branches and review their diffs against the intended base. Report which remote steps were skipped.
 
 Start the [review loop](references/review-loop.md) on every push or local handoff. Report each task's PR or branch, reviewed commit, verdict, checks run, checks skipped and outstanding work. Identify anything blocked before review.
