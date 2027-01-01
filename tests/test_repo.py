@@ -101,6 +101,7 @@ class ChecksCatchProblems(unittest.TestCase):
             "npx x", "bunx x", "uvx x", "pipx run x", "pnpm dlx x", "pnpm add x", "yarn add x",
             "yarn dlx x", "npm ci", "npm install x", "pip install x", "go install x",
             "cargo install x", "gem install x", "brew install x", "gh repo clone a/b",
+            "npx@latest create-thing", "bunx@latest x", "uvx@latest x", "pipx@latest run x",
         ):
             with self.subTest(command=command):
                 write(self.root, "plugins/p/skills/demo/extra.md", f"Run {command} now")
