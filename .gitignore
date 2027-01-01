@@ -221,3 +221,9 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Files that stay on this machine
+.DS_Store
+USER.md
+CLAUDE.local.md
+.claude/settings.local.json

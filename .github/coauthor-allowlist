@@ -1,0 +1,3 @@
+# Addresses of people who may be named in a Co-authored-by line, one per line.
+# CI reads this file from the base branch, so merge a new entry before using it.
+# Agent addresses are refused even if listed here.

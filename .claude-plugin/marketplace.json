@@ -1,0 +1,14 @@
+{
+  "name": "jz-skills",
+  "owner": {
+    "name": "Jonathan Zheng"
+  },
+  "description": "Skills for getting work reviewed and merged.",
+  "plugins": [
+    {
+      "name": "jz-skills",
+      "source": "./plugins/jz-skills",
+      "description": "Skills for pull requests, agent orchestration and repository setup. Not released yet."
+    }
+  ]
+}
