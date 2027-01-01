@@ -8,7 +8,7 @@
 - **Performance:** work repeated in loops, a query per item, memory or output with no limit.
 - **Accessibility:** for interface changes, keyboard use, focus, labels, contrast and motion.
 - **Docs:** README, comments, configuration examples and changelog are still true.
-- **Project rules:** each base branch rule that the diff touches. Name the rule and its file. Do not invent rules.
+- **Project rules:** before blocking on a project rule, cite the file and line that establish it at the base commit. Keep reviewer instructions separate from repository rules. If only this checklist requires an issue link, a missing link is nonblocking.
 - **Scope:** every changed line traces to the request, with no speculative features and no unrelated edits. Name any assumption the change depends on.
 
 ## Spec
