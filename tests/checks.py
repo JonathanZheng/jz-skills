@@ -145,6 +145,8 @@ def skills(root):
                 findings.append(f"{where}: description must be one line of text")
             elif len(description) > 1024 or "<" in description or ">" in description:
                 findings.append(f"{where}: description over 1024 characters or has angle brackets")
+            if not fields.get("license", "").strip():
+                findings.append(f"{where}: license is missing from the frontmatter")
             if len(text.splitlines()) > 150:
                 findings.append(f"{where}: SKILL.md over 150 lines, move detail to references/")
     return findings

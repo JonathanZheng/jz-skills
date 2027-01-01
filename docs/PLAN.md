@@ -324,7 +324,7 @@ There is no separate "Claude Marketplace" submission: submissions go to the dire
 | Check | Failure | How it is avoided |
 | :- | :- | :- |
 | `claude plugin validate --strict` | Unknown or missing manifest fields, bad paths | CI runs it on the repository root and each plugin |
-| `claude plugin validate --profile directory` | Directory warnings | CI runs it strictly; only a missing icon is tolerated |
+| `claude plugin validate --profile directory` | Directory warnings | CI runs it strictly, including the listing icon |
 | Portal Validate | Rules the CLI does not know | Run it before each submission |
 | Plugin name | Reserved, generic or look-alike | `jz-skills`, treated as permanent |
 | Icon | Permanent once first saved in the portal | The owner chooses it, or none, before that |

@@ -2,7 +2,7 @@
 
 Skills for opening and reviewing pull requests, running work across agents and setting up a repository.
 
-**Status:** Under development at `0.0.1`. Version `0.1.0` is reserved for the first public release.
+**Status:** Under development at `0.0.2`. Version `0.1.0` is reserved for the first public release.
 
 ## Example prompts
 

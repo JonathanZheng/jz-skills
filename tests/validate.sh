@@ -1,5 +1,5 @@
 #!/bin/sh
-# Validators and install test. Needs the claude and codex command line tools.
+# Validators and install test. Needs the claude, codex and gh command line tools.
 # Uses throwaway settings folders, so nothing on this machine is installed or changed.
 set -eu
 
@@ -9,18 +9,15 @@ trap 'rm -rf "$tmp"' EXIT
 export CLAUDE_CONFIG_DIR="$tmp/claude" CODEX_HOME="$tmp/codex"
 mkdir -p "$CLAUDE_CONFIG_DIR" "$CODEX_HOME"
 
+# The names and fields `gh skill publish` accepts. A dry run publishes nothing, and
+# running it signed out makes it behave the same here and in CI.
+GH_CONFIG_DIR="$tmp/gh" GH_TOKEN= GITHUB_TOKEN= gh skill publish --dry-run "$root"
+
 claude plugin validate "$root" --strict
 for plugin in "$root"/plugins/*/; do
   claude plugin validate "$plugin" --strict
   [ "$plugin" = "$root/plugins/jz-skills/" ] || continue
-  if ! report=$(claude plugin validate "$plugin" --profile directory --strict 2>&1); then
-    printf '%s\n' "$report"
-    # The listing icon is permanent once saved in the portal, so it is the owner's
-    # choice. A missing icon alone does not fail the run; anything else does.
-    printf '%s' "$report" | grep -q 'Found 1 plugin directory warning' || exit 1
-    printf '%s' "$report" | grep -q 'ICON_MISSING' || exit 1
-    claude plugin validate "$plugin" --profile directory >/dev/null
-  fi
+  claude plugin validate "$plugin" --profile directory --strict
 done
 
 claude plugin marketplace add "$root"
