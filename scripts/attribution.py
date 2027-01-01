@@ -14,15 +14,15 @@ import subprocess
 import sys
 
 TRAILER = re.compile(r"(?im)^[ \t]*(co-authored-by|claude-session)[ \t]*:(.*)$")
-GENERATED = re.compile(r"(?im)^\W*generated (?:with|by) \[?(?:claude code|codex)\b")
+GENERATED = re.compile(r"(?im)^[\W_]*generated (?:with|by) \[?(?:claude code|codex)(?![A-Za-z0-9])")
 SESSION_LINK = re.compile(r"https://claude\.ai/code/session_")
 AGENT_EMAIL = re.compile(
     r"(?i)^(?:noreply@anthropic\.com|noreply@openai\.com|cursoragent@cursor\.com)$"
-    r"|(?:claude|codex|copilot|devin-ai-integration)[^@]*\[bot\]@users\.noreply\.github\.com$"
+    r"|(?:claude|codex|copilot|cursor|devin-ai-integration|google-labs-jules)[^@]*\[bot\]@users\.noreply\.github\.com$"
     r"|\+copilot@users\.noreply\.github\.com$"
 )
 AGENT_NAME = re.compile(
-    r"(?i)^(?:claude|codex|copilot|devin-ai-integration)\[bot\]$|^copilot-swe-agent"
+    r"(?i)^(?:claude|codex|copilot|cursor|devin-ai-integration|google-labs-jules)\[bot\]$|^copilot-swe-agent"
 )
 SCISSORS = "# ------------------------ >8 ------------------------"
 

@@ -242,6 +242,8 @@ The automation that counts is the check the skill leaves behind.
 | 4. Repository settings | Merge commits only; require the check | Required checks need a public repository on the Free plan, or a paid plan |
 | 5. The same check on pushes to `main` | Reads the merged commits | Reports only |
 
+CI runs the check scripts as they were before the change, in isolated mode, so a pull request cannot edit or shadow them. It can still edit the workflow file itself, so read every change under `.github/`. Closing that needs `pull_request_target` with a checkout of the base only, which can be considered once the workflow is on `main`.
+
 Other routes: applying a GitHub suggestion makes the suggester a co-author, so apply fixes by hand. A real human co-author goes in `.github/coauthor-allowlist`, which CI reads from the base branch.
 
 `setup-repo` offers layers 1 to 4, each only after a yes. The plugin ships no script: its templates are text in `references/`.
