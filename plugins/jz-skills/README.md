@@ -21,11 +21,15 @@ In Claude Code:
 
 ## What runs
 
-The plugin is plain text. It has no hooks, scripts, MCP servers or install steps, and it collects no data. With pr-review, the agent checks the diff and reports findings by file and line. During review, the agent may run the project's own tests and build, and asks first for code from a fork or an unfamiliar author. It posts a review only when you or your project's rules ask for it.
+The plugin is plain text. It has no hooks, scripts, MCP servers or install steps, and it collects no data. During review, the agent may run the project's own tests and build, and asks first for code from a fork or an unfamiliar author. It posts a review only when you or your project's rules ask for it.
 
 ## Requirements
 
 A shell and a git repository. The GitHub CLI and Orca are used only when they are already installed and you ask for something that needs them.
+
+## Reviewing pull requests
+
+`pr-review` checks the diff and reports findings by file and line.
 
 ## Opening pull requests and coordinating work
 

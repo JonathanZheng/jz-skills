@@ -9,8 +9,8 @@
   "homepage": "https://github.com/JonathanZheng/jz-skills",
   "repository": "https://github.com/JonathanZheng/jz-skills",
   "license": "MIT",
-  "docs": "https://github.com/JonathanZheng/jz-skills/blob/main/plugins/jz-skills/README.md",
-  "support": "https://github.com/JonathanZheng/jz-skills/issues",
-  "privacyPolicy": "https://github.com/JonathanZheng/jz-skills/blob/main/plugins/jz-skills/README.md#privacy",
+  "documentationUrl": "https://github.com/JonathanZheng/jz-skills/blob/main/plugins/jz-skills/README.md",
+  "supportUrl": "https://github.com/JonathanZheng/jz-skills/issues",
+  "privacyPolicyUrl": "https://github.com/JonathanZheng/jz-skills/blob/main/plugins/jz-skills/README.md#privacy",
   "keywords": ["pull-request", "code-review", "orchestration", "repository-setup"]
 }
