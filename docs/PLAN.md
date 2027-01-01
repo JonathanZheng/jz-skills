@@ -43,7 +43,7 @@ Verdicts are about what goes into `jz-skills`: **keep** (we ship our own), **mer
 | Planning, brainstorming, TDD, debugging | superpowers, mattpocock, ECC | Well covered | Nothing for now | **Drop** |
 | Verification | superpowers `verification-before-completion` | Same principle | State what was and was not verified | **Merge** into `open-pr` and `pr-review` |
 | Prose cleanup, design, research | Writing, design and research skills | Taste and separate domains | Writing rules only | **Drop** |
-| Handoff and memory | mattpocock `handoff`, memory plugins | Covered by orchestration | Lessons written to `memory/` | **Merge** into `orchestrate` |
+| Handoff and memory | mattpocock `handoff`, memory plugins | Users control which lessons they keep | Self-contained handoffs | **Keep** handoffs in `orchestrate` and lessons in the separate `jz-correct` plugin |
 
 ## 4. Design
 
@@ -139,7 +139,7 @@ Its docs and default settings were read as reference only. Nothing was installed
 7. Send requested changes back to the same worker on the same branch. Re-review the new commits.
 8. Report per task: PR, verdict, what was verified, what is left. Leave approving and merging to the user unless asked.
 
-Recording lessons from significant bugs changes behaviour across sessions, so where that step lives is decided with 4.5 in mind.
+`orchestrate` handles handoffs without recording lessons. Users can approve lesson drafts through the separate `jz-correct` plugin (4.5).
 
 | Available | Behaviour |
 | :- | :- |
@@ -188,7 +188,7 @@ Its own plugin in the same marketplace, **not submitted to the directory**. Dire
 1. Fix the mistake in hand.
 2. Name the class of mistake in one line.
 3. Look for earlier cases in the repository only: the rule table, `MEMORY.md`, `memory/`, git history and review comments. Never chat history, transcripts or the agent's own memory.
-4. Record it as one dated line in `MEMORY.md`, with detail in `memory/`.
+4. Draft one dated line in `MEMORY.md` with detail in `memory/`. Wait for user approval before writing either file.
 5. Enforce it from the second occurrence, or at once if it was costly or the user says so.
 6. Take the highest level that works, and say why the higher ones did not:
 
@@ -218,16 +218,15 @@ The automation that counts is the check the skill leaves behind.
 
 | File | Holds | `setup-repo` | Public repository | Plugin folder |
 | :- | :- | :- | :- | :- |
-| `AGENTS.md` | Rules, "read `SOUL.md` and `MEMORY.md` before starting", the rule table | Creates or merges | Yes | Never |
+| `AGENTS.md` | Rules, "read `SOUL.md` before starting", the rule table | Creates or merges | Yes | Never |
 | `CLAUDE.md` | `@AGENTS.md` | Creates if missing; leaves an existing symlink | Yes | Never (not loaded there) |
 | `SOUL.md` | What the project is for and how to work | Creates | Yes | Never |
-| `MEMORY.md`, `memory/` | One dated line per lesson about the code | Creates | Yes | Never |
+| `MEMORY.md`, `memory/` | User-managed code lessons | Leaves untouched | User decides | Never |
 | `USER.md`, `CLAUDE.local.md`, local settings | Personal | Adds to `.gitignore` | Never | Never |
 
-- **Why commit the memory files:** a new git worktree does not contain ignored files, so workers would never see the lessons. For a public repository `setup-repo` asks first.
 - **Import, not symlink.** A symlink on Windows needs extra rights, git checks it out as a plain text file unless configured otherwise, and the plugin folder must have no symlinks.
 - **The `CLAUDE.md` file is still needed.** Claude Code can read `AGENTS.md` itself, but by default only when no `CLAUDE.md` exists in the folder or any folder above it.
-- **Codex does not expand `@` imports.** Rules live in `AGENTS.md` itself, and the other files are "read this file" instructions.
+- **Codex does not expand `@` imports.** Rules live in `AGENTS.md` itself, including the instruction to read `SOUL.md`.
 
 ### 4.7 No automatic co-author
 
@@ -336,7 +335,7 @@ There is no separate "Claude Marketplace" submission: submissions go to the dire
 | Descriptions (policy 2) | Vague, overlapping or steering | Narrow triggers with exclusions, no preference wording |
 | External instructions (policy 2.F) | Fetching at run time | None |
 | Privacy (policy 1) | Collecting history or personal data | Nothing is collected |
-| Behaviour across sessions (policy 1.G) | Writing rules or lessons | `correct` is kept out of the submitted plugin; `setup-repo` writes only on request |
+| Behaviour across sessions (policy 1.G) | Writing rules or lessons | Only the separate `jz-correct` plugin offers to record lessons, with user approval |
 | Template scripts in `references/` | The scan may hold a script written in a code block | Unknown; test in the portal early |
 | Files | Symlinks, binaries, files over 256 KiB, `.DS_Store` | File checks in tests |
 | Secrets, personal paths, email addresses | Blocked, or a public leak | Tests fail on them |

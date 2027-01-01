@@ -2,7 +2,7 @@
 
 Replace the heading with the project name and insert verified commands under the opening paragraph.
 
-Read `SOUL.md` and `MEMORY.md` before starting. State assumptions and resolve ambiguity before editing. Pick the smallest solution that meets the request. Change only relevant lines. Define a check for each outcome and run it.
+Read `SOUL.md` before starting. State assumptions and resolve ambiguity before editing. Pick the smallest solution that meets the request. Change only relevant lines. Define a check for each outcome and run it.
 
 ## Naming
 

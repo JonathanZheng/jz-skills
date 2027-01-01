@@ -1,7 +1,7 @@
 ---
 name: orchestrate
 license: MIT
-description: Coordinate multiple implementation tasks across workers and a reviewer, or manage workers explicitly requested by the user. Skip ordinary single tasks and dispatched workers reporting to a coordinator.
+description: Split tasks across separate agents and review each change. Use when coordinating multiple implementation tasks or when the user explicitly requests workers. Skip ordinary single tasks and dispatched workers reporting to a coordinator.
 ---
 
 # Coordinate implementation and review
