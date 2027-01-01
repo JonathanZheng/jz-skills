@@ -2,7 +2,7 @@
 
 Skills for opening and reviewing pull requests, running work across agents and setting up a repository.
 
-**Status:** being built. Each skill is added by its own pull request.
+**Status:** Under development at `0.0.1`. Version `0.1.0` is reserved for the first public release.
 
 ## Skills
 
