@@ -20,7 +20,7 @@ SECRET = re.compile(
 )
 DASHES = re.compile("[\u2013\u2014]")
 INSTALL_COMMAND = re.compile(
-    r"\b(?:npx |bunx |uvx |pipx |pip3? install\b|brew install\b|gem install\b|go install\b"
+    r"\b(?:npx\b|bunx\b|uvx\b|pipx\b|pip3? install\b|brew install\b|gem install\b|go install\b"
     r"|cargo install\b|npm (?:i|ci|install|exec)\b|pnpm (?:dlx|add|i|install)\b|yarn (?:add|dlx)\b"
     r"|gh repo clone\b|git clone\b|curl |wget )"
 )
